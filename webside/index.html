@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SITESQUEST - Discover Delicious Food</title>
+
+<style>
+/* =========================
+   BASIC RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fffaf5;
+    color:#222;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    width:100%;
+    background:#ffffff;
+    box-shadow:0 2px 15px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff5a1f;
+}
+
+.logo span{
+    color:#222;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links a{
+    font-weight:600;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ff5a1f;
+}
+
+.nav-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.login-btn{
+    padding:10px 18px;
+    border:1px solid #ff5a1f;
+    border-radius:25px;
+    color:#ff5a1f;
+}
+
+.signup-btn{
+    padding:10px 18px;
+    background:#ff5a1f;
+    color:white;
+    border-radius:25px;
+}
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+    min-height:600px;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:1200px;
+    width:100%;
+    margin:auto;
+    padding:40px 20px;
+    color:white;
+}
+
+.hero-content h1{
+    max-width:700px;
+    font-size:60px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-content h1 span{
+    color:#ff6b2c;
+}
+
+.hero-content p{
+    max-width:600px;
+    font-size:19px;
+    margin-bottom:30px;
+}
+
+.search-box{
+    max-width:700px;
+    display:flex;
+    background:white;
+    padding:8px;
+    border-radius:50px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:15px 20px;
+    font-size:16px;
+}
+
+.search-box button{
+    border:none;
+    background:#ff5a1f;
+    color:white;
+    padding:0 28px;
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* =========================
+   GENERAL SECTION
+========================= */
+section{
+    padding:80px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title h2{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#777;
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+.categories{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:20px;
+}
+
+.category{
+    background:white;
+    padding:25px 15px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.07);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.category:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.12);
+}
+
+.category-icon{
+    width:75px;
+    height:75px;
+    margin:auto auto 12px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    background:#fff0e8;
+}
+
+.category h3{
+    font-size:17px;
+}
+
+/* =========================
+   FOOD CARDS
+========================= */
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.food-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.food-card:hover{
+    transform:translateY(-8px);
+}
+
+.food-image{
+    position:relative;
+    height:220px;
+    overflow:hidden;
+}
+
+.food-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.food-card:hover .food-image img{
+    transform:scale(1.08);
+}
+
+.heart{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:white;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+.food-info{
+    padding:20px;
+}
+
+.food-info h3{
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+.restaurant{
+    color:#777;
+    font-size:14px;
+}
+
+.rating{
+    margin:10px 0;
+    color:#ff9d00;
+}
+
+.price{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.price strong{
+    font-size:20px;
+    color:#ff5a1f;
+}
+
+.order-btn{
+    border:none;
+    background:#1f52c0;
+    color:white;
+    padding:9px 15px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* =========================
+   OFFER
+========================= */
+.offer-section{
+    background:#fff0e8;
+}
+
+.offer{
+    max-width:1200px;
+    margin:auto;
+    min-height:350px;
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.15)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=80");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    padding:50px;
+}
+
+.offer-content{
+    max-width:550px;
+}
+
+.offer-content h2{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.offer-content p{
+    margin-bottom:25px;
+}
+
+.offer-btn{
+    display:inline-block;
+    padding:13px 25px;
+    background:#ff5a1f;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+/* =========================
+   RESTAURANTS
+========================= */
+.restaurant-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.restaurant-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.restaurant-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.restaurant-info{
+    padding:20px;
+}
+
+.restaurant-info h3{
+    font-size:22px;
+}
+
+.location{
+    color:#777;
+    margin:5px 0;
+}
+
+.restaurant-rating{
+    color:#ff9d00;
+}
+
+/* =========================
+   WHY US
+========================= */
+.why{
+    background:#222;
+    color:white;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.why-card{
+    text-align:center;
+    padding:30px 20px;
+}
+
+.why-card .icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.why-card p{
+    color:#bbb;
+}
+
+/* =========================
+   TESTIMONIALS
+========================= */
+.testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.testimonial{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.user img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.user h4{
+    margin:0;
+}
+
+.user span{
+    font-size:13px;
+    color:#777;
+}
+
+.stars{
+    color:#ff9d00;
+    margin-bottom:10px;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+.newsletter{
+    background:#ff5a1f;
+    color:white;
+    text-align:center;
+}
+
+.newsletter h2{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.newsletter p{
+    margin-bottom:25px;
+}
+
+.newsletter-form{
+    max-width:550px;
+    margin:auto;
+    display:flex;
+    background:white;
+    border-radius:40px;
+    padding:5px;
+}
+
+.newsletter-form input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:15px 20px;
+    border-radius:30px;
+}
+
+.newsletter-form button{
+    border:none;
+    background:#222;
+    color:white;
+    padding:0 25px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* =========================
+   CONTACT
+========================= */
+.contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info h2{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.contact-item{
+    margin:20px 0;
+}
+
+.contact-item strong{
+    display:block;
+    color:#ff5a1f;
+}
+
+.contact-form{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:15px;
+    outline:none;
+}
+
+.contact-form textarea{
+    height:130px;
+    resize:none;
+}
+
+.contact-form button{
+    width:100%;
+    border:none;
+    padding:14px;
+    border-radius:25px;
+    background:#ff5a1f;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    background:#181818;
+    color:white;
+    padding:60px 20px 20px;
+}
+
+.footer-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#ff5a1f;
+    margin-bottom:15px;
+}
+
+.footer-about p{
+    color:#aaa;
+    max-width:350px;
+}
+
+footer h3{
+    margin-bottom:18px;
+}
+
+footer ul{
+    list-style:none;
+}
+
+footer li{
+    margin:10px 0;
+    color:#aaa;
+}
+
+footer li:hover{
+    color:#ff5a1f;
+}
+
+.social{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.social a{
+    width:40px;
+    height:40px;
+    background:#292929;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.social a:hover{
+    background:#ff5a1f;
+}
+
+.copyright{
+    max-width:1200px;
+    margin:40px auto 0;
+    padding-top:20px;
+    border-top:1px solid #333;
+    text-align:center;
+    color:#888;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:1000px){
+
+    .categories{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .food-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .why-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+
+    .nav-links,
+    .nav-buttons{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links.active{
+        display:flex;
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:white;
+        flex-direction:column;
+        padding:25px;
+        gap:18px;
+        box-shadow:0 5px 15px rgba(0,0,0,.1);
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .search-box{
+        flex-direction:column;
+        border-radius:15px;
+        gap:8px;
+    }
+
+    .search-box button{
+        padding:14px;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .food-grid,
+    .restaurant-grid,
+    .testimonial-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .offer{
+        padding:35px 25px;
+    }
+
+    .offer-content h2{
+        font-size:35px;
+    }
+}
+
+@media(max-width:500px){
+
+    section{
+        padding:55px 15px;
+    }
+
+    .hero{
+        min-height:550px;
+    }
+
+    .hero-content h1{
+        font-size:35px;
+    }
+
+    .hero-content p{
+        font-size:16px;
+    }
+
+    .categories{
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+    }
+
+    .why-grid,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .newsletter-form{
+        flex-direction:column;
+        background:transparent;
+        gap:10px;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button{
+        height:50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<nav class="navbar">
+
+    <a href="#" class="logo">
+        Sites<span>Quest</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#foods">Foods</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-buttons">
+        <a href="#" class="login-btn">Login</a>
+        <a href="#" class="signup-btn">Sign Up</a>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+</nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+    <h1>
+        Discover Your
+        <span>Favorite Food</span>
+    </h1>
+
+    <p>
+        Explore delicious dishes, discover amazing restaurants,
+        and find your next favorite meal with sitesQuest.
+    </p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for pizza, burger, biryani..."
+        >
+
+        <button onclick="searchFood()">
+            🔍 Search
+        </button>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CATEGORIES
+========================= -->
+
+<section id="categories">
+
+<div class="container">
+
+<div class="section-title">
+    <h2>Explore Categories</h2>
+    <p>Find the food you are craving</p>
+</div>
+
+<div class="categories">
+
+    <div class="category">
+        <div class="category-icon">🍔</div>
+        <h3>Burgers</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🍕</div>
+        <h3>Pizza</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🍗</div>
+        <h3>Chicken</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🍝</div>
+        <h3>Pasta</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🍰</div>
+        <h3>Desserts</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🥗</div>
+        <h3>Healthy</h3>
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     POPULAR FOODS
+========================= -->
+
+<section id="foods">
+
+<div class="container">
+
+<div class="section-title">
+    <h2>Popular Foods</h2>
+    <p>Our most loved dishes</p>
+</div>
+
+<div class="food-grid">
+
+    <div class="food-card">
+
+        <div class="food-image">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80">
+            <div class="heart">♡</div>
+        </div>
+
+        <div class="food-info">
+            <h3>Classic Burger</h3>
+            <p class="restaurant">sitesQuest Kitchen</p>
+            <div class="rating">★★★★★</div>
+
+            <div class="price">
+                <strong>$8.99</strong>
+                <button class="order-btn" onclick="orderFood('Classic Burger')">
+                    Order
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <div class="food-image">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80">
+            <div class="heart">♡</div>
+        </div>
+
+        <div class="food-info">
+            <h3>Italian Pizza</h3>
+            <p class="restaurant">Pizza House</p>
+            <div class="rating">★★★★★</div>
+
+            <div class="price">
+                <strong>$12.99</strong>
+                <button class="order-btn" onclick="orderFood('Italian Pizza')">
+                    Order
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <div class="food-image">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80">
+            <div class="heart">♡</div>
+        </div>
+
+        <div class="food-info">
+            <h3>Chicken Biryani</h3>
+            <p class="restaurant">Spice Restaurant</p>
+            <div class="rating">★★★★★</div>
+
+            <div class="price">
+                <strong>$10.50</strong>
+                <button class="order-btn" onclick="orderFood('Chicken Biryani')">
+                    Order
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="food-card">
+
+        <div class="food-image">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80">
+            <div class="heart">♡</div>
+        </div>
+
+        <div class="food-info">
+            <h3>Creamy Pasta</h3>
+            <p class="restaurant">Italian Corner</p>
+            <div class="rating">★★★★☆</div>
+
+            <div class="price">
+                <strong>$9.50</strong>
+                <button class="order-btn" onclick="orderFood('Creamy Pasta')">
+                    Order
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SPECIAL OFFER
+========================= -->
+
+<section class="offer-section">
+
+<div class="offer">
+
+    <div class="offer-content">
+
+        <h2>
+            Get 30% OFF
+            Your First Order!
+        </h2>
+
+        <p>
+            Enjoy delicious food from your favorite restaurants
+            and save money on your first sitesQuest order.
+        </p>
+
+        <a href="#foods" class="offer-btn">
+            Order Now
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     RESTAURANTS
+========================= -->
+
+<section id="restaurants">
+
+<div class="container">
+
+<div class="section-title">
+    <h2>Top Restaurants</h2>
+    <p>Discover the best restaurants around you</p>
+</div>
+
+<div class="restaurant-grid">
+
+    <div class="restaurant-card">
+
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80">
+
+        <div class="restaurant-info">
+            <h3>Food Paradise</h3>
+            <p class="location">📍 Main Food Street</p>
+            <p class="restaurant-rating">★★★★★ 4.9</p>
+        </div>
+
+    </div>
+
+
+    <div class="restaurant-card">
+
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80">
+
+        <div class="restaurant-info">
+            <h3>Spice Garden</h3>
+            <p class="location">📍 Downtown</p>
+            <p class="restaurant-rating">★★★★★ 4.8</p>
+        </div>
+
+    </div>
+
+
+    <div class="restaurant-card">
+
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80">
+
+        <div class="restaurant-info">
+            <h3>Tasty Corner</h3>
+            <p class="location">📍 City Center</p>
+            <p class="restaurant-rating">★★★★☆ 4.7</p>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     WHY FOODQUEST
+========================= -->
+
+<section class="why" id="about">
+
+<div class="container">
+
+<div class="section-title">
+    <h2>Why Choose sitesQuest?</h2>
+    <p>Everything you need for a better food experience</p>
+</div>
+
+<div class="why-grid">
+
+    <div class="why-card">
+        <div class="icon">🔎</div>
+        <h3>Easy Discovery</h3>
+        <p>Find restaurants and dishes quickly.</p>
+    </div>
+
+    <div class="why-card">
+        <div class="icon">🍽️</div>
+        <h3>Huge Variety</h3>
+        <p>Explore hundreds of delicious foods.</p>
+    </div>
+
+    <div class="why-card">
+        <div class="icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Get your favorite meals delivered.</p>
+    </div>
+
+    <div class="why-card">
+        <div class="icon">⭐</div>
+        <h3>Real Reviews</h3>
+        <p>Read ratings from real food lovers.</p>
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TESTIMONIALS
+========================= -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+    <h2>What Our Customers Say</h2>
+    <p>Food lovers sharing their experience</p>
+</div>
+
+<div class="testimonial-grid">
+
+    <div class="testimonial">
+
+        <div class="user">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+            <div>
+                <h4>Sarah Khan</h4>
+                <span>Food Lover</span>
+            </div>
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+            "sitesdQuest makes finding good restaurants so easy.
+            I discovered some amazing food near my home!"
+        </p>
+
+    </div>
+
+
+    <div class="testimonial">
+
+        <div class="user">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+            <div>
+                <h4>Ahmed Ali</h4>
+                <span>Customer</span>
+            </div>
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+            "The website is simple to use and the restaurant
+            recommendations are excellent."
+        </p>
+
+    </div>
+
+
+    <div class="testimonial">
+
+        <div class="user">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg">
+
+            <div>
+                <h4>Ayesha Noor</h4>
+                <span>Food Blogger</span>
+            </div>
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+            "I love exploring new dishes through sitesQuest.
+            It has become my favorite food discovery website."
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     NEWSLETTER
+========================= -->
+
+<section class="newsletter">
+
+<div class="container">
+
+    <h2>Get Delicious Updates</h2>
+
+    <p>
+        Subscribe and receive new food recommendations,
+        special offers and restaurant updates.
+    </p>
+
+    <form class="newsletter-form" onsubmit="subscribeUser(event)">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <button type="submit">
+            Subscribe
+        </button>
+
+    </form>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+<div class="container">
+
+<div class="contact-grid">
+
+    <div class="contact-info">
+
+        <h2>Contact sitesQuest</h2>
+
+        <p>
+            Have a question, suggestion or restaurant
+            recommendation? We would love to hear from you.
+        </p>
+
+        <div class="contact-item">
+            <strong>📍 Address</strong>
+            Food Street, Karachi, Pakistan
+        </div>
+
+        <div class="contact-item">
+            <strong>📧 Email</strong>
+            support@foodquest.com
+        </div>
+
+        <div class="contact-item">
+            <strong>📞 Phone</strong>
+            +92 300 1234567
+        </div>
+
+    </div>
+
+
+    <form class="contact-form" onsubmit="sendMessage(event)">
+
+        <input
+            type="text"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            placeholder="Your Email"
+            required
+        >
+
+        <input
+            type="text"
+            placeholder="Subject"
+            required
+        >
+
+        <textarea
+            placeholder="Write your message..."
+            required
+        ></textarea>
+
+        <button type="submit">
+            Send Message
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="footer-grid">
+
+    <div class="footer-about">
+
+        <div class="footer-logo">
+            sitesQuest
+        </div>
+
+        <p>
+            Discover delicious food, explore amazing restaurants,
+            read reviews and find your next favorite meal.
+        </p>
+
+        <div class="social">
+            <a href="#">f</a>
+            <a href="#">𝕏</a>
+            <a href="#">◎</a>
+            <a href="#">▶</a>
+        </div>
+
+    </div>
+
+
+    <div>
+        <h3>Quick Links</h3>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#foods">Foods</a></li>
+            <li><a href="#restaurants">Restaurants</a></li>
+            <li><a href="#about">About Us</a></li>
+        </ul>
+    </div>
+
+
+    <div>
+        <h3>Food Categories</h3>
+
+        <ul>
+            <li>Pizza</li>
+            <li>Burgers</li>
+            <li>Biryani</li>
+            <li>Desserts</li>
+        </ul>
+    </div>
+
+
+    <div>
+        <h3>Support</h3>
+
+        <ul>
+            <li>Help Center</li>
+            <li>Privacy Policy</li>
+            <li>Terms & Conditions</li>
+            <li>Contact Us</li>
+        </ul>
+    </div>
+
+</div>
+
+
+<div class="copyright">
+    © 2026 sitesQuest. All Rights Reserved.
+</div>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function toggleMenu(){
+
+    const nav = document.getElementById("navLinks");
+
+    nav.classList.toggle("active");
+
+}
+
+
+function searchFood(){
+
+    const search = document
+        .getElementById("searchInput")
+        .value
+        .trim();
+
+    if(search === ""){
+
+        alert("Please enter a food name.");
+
+    }else{
+
+        alert("Searching for: " + search);
+
+    }
+
+}
+
+
+function orderFood(foodName){
+
+    alert(
+        foodName +
+        " has been added to your order!"
+    );
+
+}
+
+
+function subscribeUser(event){
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("email").value;
+
+    alert(
+        "Thank you! " +
+        email +
+        " has been subscribed."
+    );
+
+    event.target.reset();
+
+}
+
+
+function sendMessage(event){
+
+    event.preventDefault();
+
+    alert(
+        "Thank you for contacting FoodQuest! " +
+        "We will get back to you soon."
+    );
+
+    event.target.reset();
+    
+
+}
+
+
+</script>
+
+</body>
+</html>
